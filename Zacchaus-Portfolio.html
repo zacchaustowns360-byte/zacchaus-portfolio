@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zacchaus Towns — Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0b;            /* deep black */
+      --panel:#0f1210;         /* slightly lighter black */
+      --accent:#00c853;        /* bright green accent */
+      --muted:#9aa19a;         /* muted gray/green */
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#050505 0%, #0a0a0a 60%);
+      color:#e6f3ea;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:28px auto;
+      padding:28px;
+    }
+
+    /* Header / Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#00e676 60%);
+      display:grid;
+      place-items:center;
+      box-shadow:0 4px 24px rgba(0,200,83,0.14), inset 0 -6px 18px rgba(0,0,0,0.25);
+      font-weight:700;
+      color:#06120a;
+      font-size:20px;
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a:hover{color:var(--accent); background:var(--glass)}
+
+    /* Mobile nav toggle */
+    .nav-toggle{display:none;background:none;border:0;color:var(--muted);font-weight:700}
+    @media (max-width:800px){
+      nav{display:none}
+      .nav-toggle{display:block}
+    }
+
+    main{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+    @media (max-width:1000px){
+      main{grid-template-columns:1fr}
+      .right-panel{order:2}
+    }
+
+    /* Card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:20px;
+      border-radius:var(--radius);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      padding:22px;
+      background: linear-gradient(90deg, rgba(0,200,83,0.04), rgba(0,200,83,0.015));
+      border-radius:var(--radius);
+    }
+    .avatar{
+      width:110px;
+      height:110px;
+      border-radius:14px;
+      flex-shrink:0;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05), transparent 20%),
+        linear-gradient(160deg,#06220f, #072815);
+      display:grid;
+      place-items:center;
+      color:var(--accent);
+      font-weight:700;
+      font-size:34px;
+      border:1px solid rgba(0,200,83,0.12);
+    }
+    .hero h1{margin:0;font-size:20px;color:#e9fff0}
+    .hero p{margin:6px 0 0;color:var(--muted);font-size:15px}
+
+    /* Right panel */
+    .right-panel .card + .card{margin-top:16px}
+    .contact-links a{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      text-decoration:none;
+      color:var(--accent);
+      font-weight:600;
+      padding:10px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(0,200,83,0.03), rgba(0,200,83,0.01));
+      border:1px solid rgba(0,200,83,0.06);
+    }
+    .contact-links a:hover{transform:translateY(-3px);transition:all .18s}
+
+    /* Sections */
+    section h2{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin:0 0 12px 0;
+      font-size:16px;
+      color:#e9fff0;
+    }
+    .muted{color:var(--muted);font-size:15px}
+
+    /* Skills */
+    .skills{display:grid;gap:10px}
+    .skill{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+    .bar{
+      height:10px;
+      background:rgba(255,255,255,0.03);
+      border-radius:999px;
+      flex:1;
+      overflow:hidden;
+      margin-left:10px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .bar > i{display:block;height:100%; background:linear-gradient(90deg,var(--accent),#00e676);border-radius:999px}
+
+    /* Experience list */
+    .exp{
+      display:grid;
+      gap:12px;
+    }
+    .job{
+      padding:12px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(0,0,0,0.14), rgba(0,0,0,0.06));
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .job h3{margin:0;font-size:15px}
+    .job .meta{color:var(--muted);font-size:13px;margin-top:6px}
+    .bullets{margin:8px 0 0 0;padding-left:18px;color:var(--muted)}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:500px){.projects{grid-template-columns:1fr}}
+    .project{
+      padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .project h4{margin:0 0 8px 0}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Footer */
+    footer{margin-top:18px;padding:12px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small touches */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.02);font-weight:600;color:var(--muted)}
+    .cta{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      background:linear-gradient(90deg,var(--accent),#00e676);
+      color:#06120a;font-weight:700;
+    }
+
+    /* small JS-friendly classes */
+    .hidden{display:none}
+    .nav-open nav{display:flex;flex-direction:column;position:absolute;right:20px;top:72px;padding:12px;background:var(--panel);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.7)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#home">
+        <div class="logo">ZT</div>
+        <div>
+          <div style="font-weight:700">Zacchaus Towns</div>
+          <div style="font-size:13px;color:var(--muted)">Game Studies • Comp Engineering • Computer Science</div>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">Menu ▾</button>
+
+      <nav id="primaryNav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Left / main content -->
+      <div>
+        <section id="home" class="card hero" aria-labelledby="homeTitle">
+          <div class="avatar" aria-hidden="true">ZT</div>
+          <div>
+            <h1 id="homeTitle">Hi — I'm Zacchaus.</h1>
+            <p class="muted">A tech-savvy student studying Game Studies & Computer Engineering with a Computer Science minor. I work with electronics, retail operations, and creative game projects.</p>
+
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="cta" href="#projects">View Projects</a>
+              <a class="pill" href="mailto:zacchaustowns360@gmail.com">Email me</a>
+              <a class="pill" href="tel:+17578034786">Call</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="card" style="margin-top:18px">
+          <h2>About</h2>
+          <p class="muted">Dedicated, hardworking, and passionate about technology and customer experience. I bring hands-on retail and tech experience — from setting up displays and ESLs to troubleshooting customer devices. I'm currently pursuing a degree in Game Studies & Computer Engineering and learning Unity and other game engines.</p>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <span class="pill">Reliable</span>
+            <span class="pill">Fast learner</span>
+            <span class="pill">Customer-focused</span>
+            <span class="pill">Tech-savvy</span>
+          </div>
+        </section>
+
+        <section id="skills" class="card" style="margin-top:18px">
+          <h2>Skills</h2>
+
+          <div class="skills" aria-hidden="false">
+            <div class="skill">
+              <div style="min-width:120px;font-weight:700">Electronics</div>
+              <div class="bar" style="max-width:420px"><i style="width:90%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div style="min-width:120px;font-weight:700">Device Troubleshooting</div>
+              <div class="bar" style="max-width:420px"><i style="width:82%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div style="min-width:120px;font-weight:700">Inventory & Stocking</div>
+              <div class="bar" style="max-width:420px"><i style="width:84%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div style="min-width:120px;font-weight:700">Customer Service</div>
+              <div class="bar" style="max-width:420px"><i style="width:88%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div style="min-width:120px;font-weight:700">Unity / Game Engines</div>
+              <div class="bar" style="max-width:420px"><i style="width:60%"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" class="card" style="margin-top:18px">
+          <h2>Experience</h2>
+
+          <div class="exp">
+            <article class="job">
+              <h3>Walmart — Electronics Associate / Stocking</h3>
+              <div class="meta">Chesapeake, VA • June 2025 — Sep 2025</div>
+              <ul class="bullets">
+                <li>Set up & maintained electronic shelf labels and electrical displays.</li>
+                <li>Assisted customers with phone, laptop, and console questions and troubleshooting.</li>
+                <li>Stocked aisles, organized backroom inventory, and kept department presentation high.</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <h3>Church Volunteer</h3>
+              <div class="meta">Franklin, VA • Jan 2021 — Present</div>
+              <ul class="bullets">
+                <li>Supported community events, setup, and member assistance.</li>
+                <li>Demonstrated reliability and teamwork in a responsibility-heavy environment.</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <h3>Freelance — Yard Work & Grounds Maintenance</h3>
+              <div class="meta">Various • Ongoing</div>
+              <ul class="bullets">
+                <li>Mowing, trimming, and general outdoor labor completed safely and on time.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" class="card" style="margin-top:18px">
+          <h2>Projects</h2>
+          <div class="projects">
+            <div class="project">
+              <h4>Personal PC Builds</h4>
+              <p>Built and optimized gaming & productivity PCs — cable management, performance tuning, and OS configuration.</p>
+            </div>
+
+            <div class="project">
+              <h4>Device Troubleshooting</h4>
+              <p>Helped friends & family with phone and laptop repairs, software troubleshooting, and speed optimization.</p>
+            </div>
+
+            <div class="project">
+              <h4>Game Engine Practice</h4>
+              <p>Learning Unity, GameMaker, and GDevelop through small prototypes and coursework.</p>
+            </div>
+
+            <div class="project">
+              <h4>Creative Writing & World-Building</h4>
+              <p>Long-form stories, character design, and cinematic scene planning for personal projects and practice.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="card" style="margin-top:18px">
+          <h2>Education</h2>
+          <p class="muted"><strong>Degree (In Progress)</strong> — Game Studies & Computer Engineering<br><strong>Minor:</strong> Computer Science</p>
+        </section>
+
+        <footer>
+          <div>Made by Zacchaus — <a href="mailto:zacchaustowns360@gmail.com" style="color:var(--accent);text-decoration:none">zacchaustowns360@gmail.com</a></div>
+          <div style="margin-top:6px;color:var(--muted)">© <span id="year"></span> Zacchaus Towns</div>
+        </footer>
+      </div>
+
+      <!-- Right panel -->
+      <aside class="right-panel">
+        <div class="card">
+          <h2>Contact</h2>
+
+          <div style="display:flex;flex-direction:column;gap:10px" class="contact-links">
+            <a href="mailto:zacchaustowns360@gmail.com" title="Send email to Zacchaus">
+              ✉️ Email
+              <span style="margin-left:auto;color:#06120a;background:#dffdde;padding:6px 10px;border-radius:10px;font-weight:700">zacchaustowns360@gmail.com</span>
+            </a>
+
+            <a href="tel:+17578034786" title="Call Zacchaus">
+              📞 Phone
+              <span style="margin-left:auto;color:#06120a;background:#dffdde;padding:6px 10px;border-radius:10px;font-weight:700">757-803-4786</span>
+            </a>
+
+            <a href="mailto:zacchaustowns360@gmail.com?subject=Portfolio%20Inquiry" title="Email with subject">
+              📬 Quick message
+              <span style="margin-left:auto;color:var(--muted)">New opportunity?</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Quick CV</h2>
+          <p class="muted"><strong>Core:</strong> Electronics setup, device troubleshooting, inventory & customer service.<br><strong>Availability:</strong> Flexible (part-time roles preferred).<br><strong>Location:</strong> Chesapeake, VA</p>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="pill" href="mailto:zacchaustowns360@gmail.com?subject=Resume%20Request">Request Resume</a>
+            <a class="pill" href="#projects">See Projects</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Skills Snapshot</h2>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="muted">Tech & Retail — <strong style="color:var(--accent)">Electronics • ESL • POS</strong></div>
+            <div class="muted">Game Engines — <strong style="color:var(--accent)">Unity • GameMaker</strong></div>
+            <div class="muted">Soft Skills — <strong style="color:var(--accent)">Communication • Teamwork</strong></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // small scripts: year + mobile nav + smooth scroll
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navToggle = document.getElementById('navToggle');
+    navToggle.addEventListener('click', ()=> {
+      const open = document.body.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          // close mobile nav if open
+          if(document.body.classList.contains('nav-open')){
+            document.body.classList.remove('nav-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
